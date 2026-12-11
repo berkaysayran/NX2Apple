@@ -478,9 +478,14 @@ def link(clang: Path, sdk: Path, objs: list[Path], frameworks: list[str], out: P
         die('link failed (see the linker output above)')
     check_executable(out)
     if entitle:
-        ents = {'com.apple.developer.kernel.increased-memory-limit': True}
+        ents = macho_sign.app_entitlements()
         sig_n = macho_sign.sign(out, bundle_id, ents)
-        t(f'sign: ad-hoc with Increased Memory Limit entitlement ({sig_n} B)')
+        names = ['Increased Memory Limit']
+        if macho_sign.ENT_EXTENDED_VIRTUAL_ADDRESSING in ents:
+            names.append('Extended Virtual Addressing')
+        label = ' and '.join(names)
+        plural = 'entitlements' if len(names) > 1 else 'entitlement'
+        t(f'sign: ad-hoc with {label} {plural} ({sig_n} B)')
 
 
 # What the shell dlsym()s out of a game framework, by the names the engine itself defines:

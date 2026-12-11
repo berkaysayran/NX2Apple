@@ -2226,6 +2226,7 @@ class ParityWindowTests(unittest.TestCase):
                 self.assertIn(b'com.apple.developer.kernel.increased-memory-limit', shell_bytes)
                 fw1_bytes = zf.read(f'Payload/DmShell.app/Frameworks/DmGame{tid1}.framework/DmGame{tid1}')
                 self.assertNotIn(b'com.apple.developer.kernel.increased-memory-limit', fw1_bytes)
+                self.assertNotIn(b'com.apple.developer.kernel.extended-virtual-addressing', fw1_bytes)
 
             # 3b. Verify a failed export keeps the previous export/NX2Apple.ipa byte-for-byte intact
             before_ipa_bytes = expected_ipa.read_bytes()

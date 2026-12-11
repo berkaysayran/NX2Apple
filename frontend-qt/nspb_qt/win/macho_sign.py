@@ -14,6 +14,7 @@ the entitlements plist and the DER entitlements.
 from __future__ import annotations
 
 import hashlib
+import os
 import plistlib
 import struct
 import sys
@@ -27,6 +28,22 @@ CSMAGIC_ENTITLEMENTS_DER = 0xFADE7172
 CSSLOT_CODEDIRECTORY, CSSLOT_REQUIREMENTS, CSSLOT_ENTITLEMENTS, CSSLOT_DER = 0, 2, 5, 7
 LC_SEGMENT_64, LC_CODE_SIGNATURE = 0x19, 0x1D
 PAGE = 12   # log2 of the code page size the hashes cover
+
+ENT_INCREASED_MEMORY_LIMIT = 'com.apple.developer.kernel.increased-memory-limit'
+ENT_EXTENDED_VIRTUAL_ADDRESSING = 'com.apple.developer.kernel.extended-virtual-addressing'
+
+
+def app_entitlements() -> dict[str, bool]:
+    """Entitlements requested on an iOS main executable (never on frameworks).
+
+    Always includes Increased Memory Limit. Adds Extended Virtual Addressing only
+    when ``NSPB_EXTENDED_VA`` is set to ``'1'`` (requires a paid developer account
+    with the capability enabled on the App ID).
+    """
+    ents: dict[str, bool] = {ENT_INCREASED_MEMORY_LIMIT: True}
+    if os.environ.get('NSPB_EXTENDED_VA') == '1':
+        ents[ENT_EXTENDED_VIRTUAL_ADDRESSING] = True
+    return ents
 
 
 def der_len(n: int) -> bytes:
