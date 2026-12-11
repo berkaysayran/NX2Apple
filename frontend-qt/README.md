@@ -290,9 +290,28 @@ titles, Metroid Dread — do not need any capture step.
 python -m nspb_qt.win.driver D:\Games\MarioWonder -k D:\keys\prod.keys
 ```
 
-The options are the upstream script's (`-h`). The IPA is unsigned, as on a Mac: sign it with
-Sideloadly (Windows), AltStore, or similar, and enable the Increased Memory Limit capability if
-the tool offers it. The IPA name and the RomFS archive come out where the macOS build puts them.
+The options are the upstream script's (`-h`). The IPA is ad-hoc signed with the Increased Memory
+Limit entitlement, ready for your sideloader to re-sign: sign it with Sideloadly (Windows),
+AltStore, SideStore, or similar, and enable Increased Memory Limit (and Extended Virtual
+Addressing when building with `NSPB_EXTENDED_VA=1`) on the App ID if the tool or portal offers
+it. The IPA name and the RomFS archive come out where the macOS build puts them.
+
+### Extended Virtual Addressing (`NSPB_EXTENDED_VA=1`)
+
+By default, Windows builds sign the app executable (both one-game IPAs and the shared `DmShell`
+app, never game frameworks) with Increased Memory Limit only. For a game with a very large alias
+region, such as The Witcher 3 Complete Edition, opt in to the
+`com.apple.developer.kernel.extended-virtual-addressing` entitlement by setting
+`NSPB_EXTENDED_VA=1` before running the build or exporting the shared app:
+
+```bat
+set NSPB_EXTENDED_VA=1
+python -m nspb_qt.win.driver D:\Games\Witcher3 -k D:\keys\prod.keys
+```
+
+The App ID must have the Extended Virtual Addressing capability enabled in the Apple Developer
+portal, which requires a paid Apple Developer Program account. Leave `NSPB_EXTENDED_VA` unset
+for games that do not need it or when signing with a free Apple ID.
 
 ## Open risks
 

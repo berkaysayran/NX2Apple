@@ -33,7 +33,7 @@ APP_NAME = 'DmShell.app'
 SCHEME = 'DmShell'
 DEFAULT_BUNDLE_ID = 'org.nxnative.shell'
 DISCARD_PREFIX = '.discarded-'
-SHELL_ENTITLEMENTS = {'com.apple.developer.kernel.increased-memory-limit': True}
+SHELL_ENTITLEMENTS = macho_sign.app_entitlements()
 PACK_STORE_SUFFIXES = '.metallib:.img:.png:.jpg:.jpeg:.ttf:.zst'
 ZIP32_ENTRY_LIMIT = 0xFFFF - 2  # 65,533: reserves _CodeSignature/ and CodeResources for sideloaders
 _IGNORED_META_FILES = frozenset({'.titleid', '.packstamp'})
@@ -952,7 +952,7 @@ def _stage_and_pack_shell_ipa(
         _prepare_fonts(staged_app, repo_p, py_exe)
         effective_bundle_id = normalize_custom_bundle_id(library.export_bundle_id) or library.bundle_id or DEFAULT_BUNDLE_ID
         _update_shell_plist(staged_app, effective_bundle_id, repo_p)
-        macho_sign.sign(staged_app / SCHEME, effective_bundle_id, SHELL_ENTITLEMENTS)
+        macho_sign.sign(staged_app / SCHEME, effective_bundle_id, macho_sign.app_entitlements())
 
         raw_fw_paths = [Path(g.framework) for g in library.games]
         if _estimate_ipa_entries(staged_app, raw_fw_paths, entry_limit) > entry_limit:
