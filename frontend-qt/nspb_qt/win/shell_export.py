@@ -33,6 +33,8 @@ APP_NAME = 'DmShell.app'
 SCHEME = 'DmShell'
 DEFAULT_BUNDLE_ID = 'org.nxnative.shell'
 DISCARD_PREFIX = '.discarded-'
+# A snapshot taken at import, kept for importers of the old name. Signing calls macho_sign.app_entitlements() at export time,
+# so NSPB_EXTENDED_VA set after start-up still counts.
 SHELL_ENTITLEMENTS = macho_sign.app_entitlements()
 PACK_STORE_SUFFIXES = '.metallib:.img:.png:.jpg:.jpeg:.ttf:.zst'
 ZIP32_ENTRY_LIMIT = 0xFFFF - 2  # 65,533: reserves _CodeSignature/ and CodeResources for sideloaders

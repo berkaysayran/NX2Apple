@@ -302,7 +302,16 @@ By default, Windows builds sign the app executable (both one-game IPAs and the s
 app, never game frameworks) with Increased Memory Limit only. For a game with a very large alias
 region, such as The Witcher 3 Complete Edition, opt in to the
 `com.apple.developer.kernel.extended-virtual-addressing` entitlement by setting
-`NSPB_EXTENDED_VA=1` before running the build or exporting the shared app:
+`NSPB_EXTENDED_VA=1` in the environment before running the build or exporting the shared app.
+The launcher exports the shared app itself and passes its environment to every build, so set the
+variable in the same console before you start it:
+
+```bat
+set NSPB_EXTENDED_VA=1
+python -m nspb_qt
+```
+
+From the command line, the driver reads it the same way:
 
 ```bat
 set NSPB_EXTENDED_VA=1
